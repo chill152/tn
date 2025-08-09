@@ -1,22 +1,183 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Heart of Stars</title>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Món Quà Trung Thu Cho Bạn Thân</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff5e6;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            color: #8b4513;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #e67e22;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mooncake {
+            width: 200px;
+            height: 200px;
+            background-color: #f5d393;
+            border-radius: 50%;
+            margin: 30px auto;
+            position: relative;
+            box-shadow: 0 0 20px #ffcc66;
+        }
+        
+        .pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, transparent 60%, #e67e22 60%);
+            background-size: 20px 20px;
+            border-radius: 50%;
+        }
+        
+        .message {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        
+        .lantern {
+            width: 80px;
+            height: 120px;
+            background-color: #e74c3c;
+            margin: 20px auto;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 0 20px #ff6666;
+        }
+        
+        .lantern:before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #f39c12;
+            border-radius: 50%;
+            top: -10px;
+            left: 30px;
+        }
+        
+        .lantern:after {
+            content: "囍";
+            position: absolute;
+            color: gold;
+            font-size: 30px;
+            top: 40px;
+            left: 25px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-style: italic;
+            color: #e67e22;
+        }
+        
+        button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #d35400;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .moon {
+            width: 100px;
+            height: 100px;
+            background-color: #fffacd;
+            border-radius: 50%;
+            margin: 20px auto;
+            box-shadow: 0 0 30px #fffacd;
+        }
+    </style>
 </head>
 <body>
-  <div class="cosmic-bg"></div>
-  <canvas id="canvas"></canvas>
-  <div class="message">
-    <div>I love you in every universe</div>
-    <div class="subtitle">Anh yêu em...Cho dù ở vũ trụ nào anh vẫn yêu em</div>
-  </div>
-  <audio id="bg-music" loop>
-    <source src="./style/Beneath the Rain.mp3" type="audio/mpeg">
-  </audio>
-  <script src="./style/script.js"></script>
+    <div class="container">
+        <div class="moon"></div>
+        <h1>Trung Thu Vui Vẻ!</h1>
+        
+        <div class="lantern"></div>
+        
+        <div class="message">
+            <p>Gửi đến người bạn thân yêu của tôi,</p>
+            <p>Nhân dịp Tết Trung Thu, tôi muốn gửi đến bạn lời chúc tốt đẹp nhất!</p>
+        </div>
+        
+        <div class="mooncake">
+            <div class="pattern"></div>
+        </div>
+        
+        <button id="showMore">Bấm để nhận quà</button>
+        
+        <div id="specialMessage" class="hidden">
+            <div class="message">
+                <h2>Chúc bạn một mùa Trung Thu:</h2>
+                <p>💖 Ngập tràn niềm vui và hạnh phúc</p>
+                <p>🎑 Đoàn viên bên gia đình và người thân</p>
+                <p>🌕 Rước đèn thật vui, ăn bánh thật ngon</p>
+                <p>✨ Luôn tỏa sáng như ánh trăng rằm</p>
+                <p>Mong tình bạn của chúng ta mãi đẹp như trăng thu!</p>
+            </div>
+            
+            <div class="mooncake" style="width: 100px; height: 100px; margin: 20px auto;">
+                <div class="pattern"></div>
+            </div>
+            
+            <p>🎁 Đây là chiếc bánh Trung Thu đặc biệt dành tặng bạn!</p>
+        </div>
+        
+        <div class="footer">
+            <p>Thân gửi, [Tên của bạn]</p>
+            <p>Mùa Trung Thu 2023</p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('showMore').addEventListener('click', function() {
+            document.getElementById('specialMessage').classList.remove('hidden');
+            this.style.display = 'none';
+            
+            // Hiệu ứng nhấp nháy đèn lồng
+            const lantern = document.querySelector('.lantern');
+            let count = 0;
+            const blink = setInterval(() => {
+                lantern.style.boxShadow = count % 2 === 0 
+                    ? '0 0 30px #ff9999' 
+                    : '0 0 20px #ff6666';
+                count++;
+                if (count > 10) clearInterval(blink);
+            }, 300);
+        });
+    </script>
 </body>
 </html>
